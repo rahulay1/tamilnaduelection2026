@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVK Top 118 Target Constituencies: Stacked Bar Chart</title>
+  <style>
+    :root {
+      --bg: #f5f2ea;
+      --panel: #fffdf9;
+      --ink: #1f2933;
+      --muted: #62707c;
+      --line: #e8dcc8;
+      --c1: #d97706;
+      --c2: #0f766e;
+      --c3: #2563eb;
+      --c4: #8b1e3f;
+      --admk: #2563eb;
+      --dmk: #8b1e3f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f4efe6 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(56, 44, 24, 0.08);
+      padding: 24px 22px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      line-height: 1.1;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      margin: 18px 0 18px;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .notes {
+      margin: 10px 0 18px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--c2);
+      border-radius: 12px;
+      background: #f2fbf9;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .chart-wrap {
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 10px;
+      width: 100%;
+    }
+
+    .figure-grid {
+      display: grid;
+      gap: 18px;
+      min-width: 5200px;
+      width: 5200px;
+    }
+
+    .subchart-title {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      color: var(--ink);
+      padding-left: 8px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      min-width: 100%;
+      flex: none;
+    }
+
+    .axis text, .tick-label {
+      fill: #5a6672;
+      font-size: 11px;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+    }
+
+    .axis-line, .grid-line {
+      stroke: #d8cbb7;
+      stroke-width: 1;
+    }
+
+    .grid-line {
+      stroke-dasharray: 3 4;
+    }
+
+    .bar:hover {
+      opacity: 0.85;
+    }
+
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(20, 32, 43, 0.96);
+      color: white;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      max-width: 280px;
+      transform: translate(10px, 10px);
+      opacity: 0;
+      transition: opacity 120ms ease;
+      z-index: 1000;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TVK Majority Target: 118 Constituencies as a Stacked Bar Chart</h1>
+      <p>
+        X-axis: the 118 target constituencies. Y-axis: the stacked percentage needed to get TVK into a winning position under the working model.
+      </p>
+      <p>
+        Each bar is decomposed into four parts: <strong>11% turnout increase</strong>, <strong>modeled swing component</strong>, <strong>minimum shift from ADMK</strong>, and <strong>minimum shift from DMK</strong>.
+      </p>
+
+      <div class="legend">
+        <span><i class="swatch" style="background: var(--c1)"></i>11% turnout component</span>
+        <span><i class="swatch" style="background: var(--c2)"></i>Historical swing component</span>
+        <span><i class="swatch" style="background: var(--c3)"></i>Minimum shift from ADMK</span>
+        <span><i class="swatch" style="background: var(--c4)"></i>Minimum shift from DMK</span>
+      </div>
+
+      <div class="notes">
+        The turnout component is constant at <code>9.91%</code> of total 2026 votes in this visualization because an 11% increase over 2021 becomes 9.91% of the larger 2026 total. The swing component is derived from the current modeled TVK share minus that turnout component.
+      </div>
+
+      <div class="legend">
+        <span><i class="swatch" style="background: var(--admk)"></i>ADMK winner</span>
+        <span><i class="swatch" style="background: var(--dmk)"></i>DMK winner</span>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="figure-grid">
+          <div>
+            <h2 class="subchart-title">TVK Majority Target: stacked scenario components</h2>
+            <svg id="chart" width="5200" height="760" viewBox="0 0 5200 760" aria-label="Stacked bar chart of TVK target constituencies"></svg>
+          </div>
+          <div>
+          <h2 class="subchart-title">Winning Party Vote % in 2016</h2>
+            <svg id="chart2016" width="5200" height="420" viewBox="0 0 5200 420" aria-label="Bar chart of winning party vote percentage in 2016"></svg>
+          </div>
+          <div>
+          <h2 class="subchart-title">Winning Party Vote % in 2021</h2>
+            <svg id="chart2021" width="5200" height="420" viewBox="0 0 5200 420" aria-label="Bar chart of winning party vote percentage in 2021"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const data = [{"constituency_no":11,"constituency_name":"Dr. Radhakrishnan Nagar","district_2021":"Chennai District","turnout_component":9.91,"swing_component":20.47,"shift_from_admk":0.0,"shift_from_dmk":0.0,"total_stack":30.38},{"constituency_no":174,"constituency_name":"Thanjavur","district_2021":"Thanjavur District","turnout_component":9.91,"swing_component":17.39,"shift_from_admk":0.0,"shift_from_dmk":1.65,"total_stack":28.95},{"constituency_no":213,"constituency_name":"Vilathikulam","district_2021":"Thoothukudi District","turnout_component":9.91,"swing_component":15.91,"shift_from_admk":0.0,"shift_from_dmk":3.49,"total_stack":29.31},{"constituency_no":15,"constituency_name":"Thiru-Vi-Ka-Nagar (SC)","district_2021":"Chennai District","turnout_component":9.91,"swing_component":17.44,"shift_from_admk":0.0,"shift_from_dmk":5.15,"total_stack":32.5},{"constituency_no":144,"constituency_name":"Manachanallur","district_2021":"Tiruchirappalli District","turnout_component":9.91,"swing_component":15.54,"shift_from_admk":0.0,"shift_from_dmk":6.15,"total_stack":31.6},{"constituency_no":12,"constituency_name":"Perambur","district_2021":"Chennai District","turnout_component":9.91,"swing_component":12.49,"shift_from_admk":0.0,"shift_from_dmk":6.23,"total_stack":28.63},{"constituency_no":201,"constituency_name":"Cumbum","district_2021":"Theni District","turnout_component":9.91,"swing_component":12.05,"shift_from_admk":0.0,"shift_from_dmk":6.33,"total_stack":28.29},{"constituency_no":197,"constituency_name":"Usilampatti","district_2021":"Madurai District","turnout_component":9.91,"swing_component":5.78,"shift_from_admk":7.27,"shift_from_dmk":0.0,"total_stack":22.96},{"constituency_no":10,"constituency_name":"Thiruvottiyur","district_2021":"Chennai District","turnout_component":9.91,"swing_component":7.38,"shift_from_admk":0.0,"shift_from_dmk":7.65,"total_stack":24.94},{"constituency_no":190,"constituency_name":"Sholavandan (SC)","district_2021":"Madurai District","turnout_component":9.91,"swing_component":11.11,"shift_from_admk":5.29,"shift_from_dmk":2.94,"total_stack":29.25},{"constituency_no":192,"constituency_name":"Madurai South","district_2021":"Madurai District","turnout_component":9.91,"swing_component":9.29,"shift_from_admk":6.81,"shift_from_dmk":1.49,"total_stack":27.5},{"constituency_no":193,"constituency_name":"Madurai Central","district_2021":"Madurai District","turnout_component":9.91,"swing_component":8.59,"shift_from_admk":0.0,"shift_from_dmk":8.53,"total_stack":27.03},{"constituency_no":167,"constituency_name":"Mannargudi","district_2021":"Tiruvarur District","turnout_component":9.91,"swing_component":6.32,"shift_from_admk":0.0,"shift_from_dmk":9.05,"total_stack":25.28},{"constituency_no":6,"constituency_name":"Avadi","district_2021":"Thiruvallur District","turnout_component":9.91,"swing_component":8.51,"shift_from_admk":0.66,"shift_from_dmk":8.7,"total_stack":27.78},{"constituency_no":175,"constituency_name":"Orathanadu","district_2021":"Thanjavur District","turnout_component":9.91,"swing_component":7.68,"shift_from_admk":7.63,"shift_from_dmk":1.77,"total_stack":26.99},{"constituency_no":199,"constituency_name":"Periyakulam (SC)","district_2021":"Theni District","turnout_component":9.91,"swing_component":8.11,"shift_from_admk":4.09,"shift_from_dmk":5.49,"total_stack":27.6},{"constituency_no":226,"constituency_name":"Palayamkottai","district_2021":"Tirunelveli District","turnout_component":9.91,"swing_component":9.96,"shift_from_admk":0.0,"shift_from_dmk":10.0,"total_stack":29.87},{"constituency_no":14,"constituency_name":"Villivakkam","district_2021":"Chennai District","turnout_component":9.91,"swing_component":8.84,"shift_from_admk":0.0,"shift_from_dmk":10.01,"total_stack":28.76},{"constituency_no":214,"constituency_name":"Thoothukkudi","district_2021":"Thoothukudi District","turnout_component":9.91,"swing_component":7.06,"shift_from_admk":0.0,"shift_from_dmk":10.06,"total_stack":27.03},{"constituency_no":140,"constituency_name":"Tiruchirappalli (West)","district_2021":"Tiruchirappalli District","turnout_component":9.91,"swing_component":13.8,"shift_from_admk":0.0,"shift_from_dmk":10.31,"total_stack":34.02},{"constituency_no":198,"constituency_name":"Andipatti","district_2021":"Theni District","turnout_component":9.91,"swing_component":8.68,"shift_from_admk":7.66,"shift_from_dmk":2.64,"total_stack":28.89},{"constituency_no":21,"constituency_name":"Anna Nagar","district_2021":"Chennai District","turnout_component":9.91,"swing_component":7.2,"shift_from_admk":1.28,"shift_from_dmk":9.06,"total_stack":27.45},{"constituency_no":16,"constituency_name":"Egmore (SC)","district_2021":"Chennai District","turnout_component":9.91,"swing_component":10.65,"shift_from_admk":0.0,"shift_from_dmk":10.4,"total_stack":30.96},{"constituency_no":219,"constituency_name":"Sankarankovil (SC)","district_2021":"Tenkasi District","turnout_component":9.91,"swing_component":4.97,"shift_from_admk":6.65,"shift_from_dmk":4.28,"total_stack":25.81},{"constituency_no":187,"constituency_name":"Manamadurai (SC)","district_2021":"Sivaganga District","turnout_component":9.91,"swing_component":6.74,"shift_from_admk":5.75,"shift_from_dmk":5.26,"total_stack":27.66},{"constituency_no":22,"constituency_name":"Virugampakkam","district_2021":"Chennai District","turnout_component":9.91,"swing_component":5.5,"shift_from_admk":3.38,"shift_from_dmk":7.66,"total_stack":26.45},{"constituency_no":204,"constituency_name":"Sattur","district_2021":"Virudhunagar District","turnout_component":9.91,"swing_component":3.76,"shift_from_admk":4.81,"shift_from_dmk":6.31,"total_stack":24.79},{"constituency_no":9,"constituency_name":"Madavaram","district_2021":"Chennai District","turnout_component":9.91,"swing_component":5.94,"shift_from_admk":0.41,"shift_from_dmk":11.45,"total_stack":27.71},{"constituency_no":142,"constituency_name":"Thiruverumbur","district_2021":"Tiruchirappalli District","turnout_component":9.91,"swing_component":7.25,"shift_from_admk":0.0,"shift_from_dmk":11.9,"total_stack":29.06},{"constituency_no":121,"constituency_name":"Singanallur","district_2021":"Coimbatore District","turnout_component":9.91,"swing_component":3.66,"shift_from_admk":6.74,"shift_from_dmk":5.55,"total_stack":25.86},{"constituency_no":139,"constituency_name":"Srirangam","district_2021":"Tiruchirappalli District","turnout_component":9.91,"swing_component":6.61,"shift_from_admk":5.96,"shift_from_dmk":6.82,"total_stack":29.3},{"constituency_no":155,"constituency_name":"Cuddalore","district_2021":"Cuddalore District","turnout_component":9.91,"swing_component":7.64,"shift_from_admk":8.95,"shift_from_dmk":3.86,"total_stack":30.36},{"constituency_no":147,"constituency_name":"Perambalur (SC)","district_2021":"Perambalur District","turnout_component":9.91,"swing_component":7.21,"shift_from_admk":4.21,"shift_from_dmk":8.65,"total_stack":29.98},{"constituency_no":209,"constituency_name":"Paramakudi (SC)","district_2021":"Ramanathapuram District","turnout_component":9.91,"swing_component":6.32,"shift_from_admk":6.32,"shift_from_dmk":6.56,"total_stack":29.11},{"constituency_no":223,"constituency_name":"Alangulam","district_2021":"Tenkasi District","turnout_component":9.91,"swing_component":1.89,"shift_from_admk":6.28,"shift_from_dmk":6.6,"total_stack":24.68},{"constituency_no":208,"constituency_name":"Tiruchuli","district_2021":"Virudhunagar District","turnout_component":9.91,"swing_component":8.77,"shift_from_admk":0.0,"shift_from_dmk":12.93,"total_stack":31.61},{"constituency_no":114,"constituency_name":"Tiruppur (South)","district_2021":"Tiruppur District","turnout_component":9.91,"swing_component":5.59,"shift_from_admk":8.09,"shift_from_dmk":4.93,"total_stack":28.52},{"constituency_no":31,"constituency_name":"Tambaram","district_2021":"Chengalpattu District","turnout_component":9.91,"swing_component":3.89,"shift_from_admk":1.91,"shift_from_dmk":11.35,"total_stack":27.06},{"constituency_no":99,"constituency_name":"Erode (West)","district_2021":"Erode District","turnout_component":9.91,"swing_component":6.0,"shift_from_admk":4.97,"shift_from_dmk":8.64,"total_stack":29.52},{"constituency_no":207,"constituency_name":"Aruppukkottai","district_2021":"Virudhunagar District","turnout_component":9.91,"swing_component":5.34,"shift_from_admk":0.0,"shift_from_dmk":13.67,"total_stack":28.92},{"constituency_no":93,"constituency_name":"Senthamangalam (ST)","district_2021":"Namakkal District","turnout_component":9.91,"swing_component":5.3,"shift_from_admk":7.21,"shift_from_dmk":6.65,"total_stack":29.07},{"constituency_no":23,"constituency_name":"Saidapet","district_2021":"Chennai District","turnout_component":9.91,"swing_component":3.91,"shift_from_admk":0.71,"shift_from_dmk":13.32,"total_stack":27.85},{"constituency_no":28,"constituency_name":"Alandur","district_2021":"Chennai District","turnout_component":9.91,"swing_component":3.7,"shift_from_admk":1.2,"shift_from_dmk":12.87,"total_stack":27.68},{"constituency_no":177,"constituency_name":"Peravurani","district_2021":"Thanjavur District","turnout_component":9.91,"swing_component":6.48,"shift_from_admk":4.1,"shift_from_dmk":10.02,"total_stack":30.51},{"constituency_no":13,"constituency_name":"Kolathur","district_2021":"Chennai District","turnout_component":9.91,"swing_component":8.18,"shift_from_admk":0.0,"shift_from_dmk":14.29,"total_stack":32.38},{"constituency_no":40,"constituency_name":"Katpadi","district_2021":"Vellore District","turnout_component":9.91,"swing_component":5.88,"shift_from_admk":4.31,"shift_from_dmk":10.55,"total_stack":30.65},{"constituency_no":128,"constituency_name":"Oddanchatram","district_2021":"Dindigul District","turnout_component":9.91,"swing_component":9.22,"shift_from_admk":0.0,"shift_from_dmk":15.0,"total_stack":34.13},{"constituency_no":27,"constituency_name":"Shozhinganallur","district_2021":"Chennai District","turnout_component":9.91,"swing_component":2.16,"shift_from_admk":4.49,"shift_from_dmk":10.54,"total_stack":27.1},{"constituency_no":194,"constituency_name":"Madurai West","district_2021":"Madurai District","turnout_component":9.91,"swing_component":1.97,"shift_from_admk":10.55,"shift_from_dmk":4.5,"total_stack":26.93},{"constituency_no":30,"constituency_name":"Pallavaram","district_2021":"Chengalpattu District","turnout_component":9.91,"swing_component":2.42,"shift_from_admk":2.44,"shift_from_dmk":12.8,"total_stack":27.57},{"constituency_no":78,"constituency_name":"Rishivandiyam","district_2021":"Kallakurichi District","turnout_component":9.91,"swing_component":4.04,"shift_from_admk":0.95,"shift_from_dmk":14.39,"total_stack":29.29},{"constituency_no":97,"constituency_name":"Kumarapalayam","district_2021":"Namakkal District","turnout_component":9.91,"swing_component":4.37,"shift_from_admk":15.35,"shift_from_dmk":0.0,"total_stack":29.63},{"constituency_no":43,"constituency_name":"Vellore","district_2021":"Vellore District","turnout_component":9.91,"swing_component":4.59,"shift_from_admk":3.12,"shift_from_dmk":12.31,"total_stack":29.93},{"constituency_no":148,"constituency_name":"Kunnam","district_2021":"Perambalur District","turnout_component":9.91,"swing_component":5.42,"shift_from_admk":9.16,"shift_from_dmk":6.33,"total_stack":30.82},{"constituency_no":182,"constituency_name":"Alangudi","district_2021":"Pudukottai District","turnout_component":9.91,"swing_component":3.95,"shift_from_admk":3.03,"shift_from_dmk":12.63,"total_stack":29.52},{"constituency_no":130,"constituency_name":"Nilakottai (SC)","district_2021":"Dindigul District","turnout_component":9.91,"swing_component":2.92,"shift_from_admk":13.13,"shift_from_dmk":2.59,"total_stack":28.55},{"constituency_no":109,"constituency_name":"Gudalur (SC)","district_2021":"Nilgiris District","turnout_component":9.91,"swing_component":5.23,"shift_from_admk":5.9,"shift_from_dmk":9.86,"total_stack":30.9},{"constituency_no":189,"constituency_name":"Madurai East","district_2021":"Madurai District","turnout_component":9.91,"swing_component":2.51,"shift_from_admk":0.0,"shift_from_dmk":15.78,"total_stack":28.2},{"constituency_no":160,"constituency_name":"Sirkazhi (SC)","district_2021":"Mayiladuthurai District","turnout_component":9.91,"swing_component":5.14,"shift_from_admk":7.65,"shift_from_dmk":8.22,"total_stack":30.92},{"constituency_no":118,"constituency_name":"Coimbatore (North)","district_2021":"Coimbatore District","turnout_component":9.91,"swing_component":0.95,"shift_from_admk":9.35,"shift_from_dmk":6.62,"total_stack":26.83},{"constituency_no":229,"constituency_name":"Kanniyakumari","district_2021":"Kanniyakumari District","turnout_component":9.91,"swing_component":4.51,"shift_from_admk":9.01,"shift_from_dmk":7.03,"total_stack":30.46},{"constituency_no":146,"constituency_name":"Thuraiyur (SC)","district_2021":"Tiruchirappalli District","turnout_component":9.91,"swing_component":3.5,"shift_from_admk":4.15,"shift_from_dmk":11.95,"total_stack":29.51},{"constituency_no":232,"constituency_name":"Padmanabhapuram","district_2021":"Kanniyakumari District","turnout_component":9.91,"swing_component":4.29,"shift_from_admk":0.0,"shift_from_dmk":16.14,"total_stack":30.34},{"constituency_no":112,"constituency_name":"Avanashi (SC)","district_2021":"Tiruppur District","turnout_component":9.91,"swing_component":3.67,"shift_from_admk":16.23,"shift_from_dmk":0.0,"total_stack":29.81},{"constituency_no":168,"constituency_name":"Thiruvarur","district_2021":"Tiruvarur District","turnout_component":9.91,"swing_component":4.58,"shift_from_admk":0.0,"shift_from_dmk":16.31,"total_stack":30.8},{"constituency_no":143,"constituency_name":"Lalgudi","district_2021":"Tiruchirappalli District","turnout_component":9.91,"swing_component":3.33,"shift_from_admk":5.47,"shift_from_dmk":10.87,"total_stack":29.58},{"constituency_no":185,"constituency_name":"Tiruppattur(Sivaganga)","district_2021":"Sivaganga District","turnout_component":9.91,"swing_component":1.54,"shift_from_admk":0.0,"shift_from_dmk":16.44,"total_stack":27.89},{"constituency_no":171,"constituency_name":"Kumbakonam","district_2021":"Thanjavur District","turnout_component":9.91,"swing_component":2.86,"shift_from_admk":4.8,"shift_from_dmk":11.7,"total_stack":29.27},{"constituency_no":57,"constituency_name":"Palacode","district_2021":"Dharmapuri District","turnout_component":9.91,"swing_component":4.69,"shift_from_admk":12.09,"shift_from_dmk":4.53,"total_stack":31.22},{"constituency_no":24,"constituency_name":"Thiyagaraya Nagar","district_2021":"Chennai District","turnout_component":9.91,"swing_component":1.04,"shift_from_admk":8.83,"shift_from_dmk":7.87,"total_stack":27.65},{"constituency_no":4,"constituency_name":"Thiruvallur","district_2021":"Thiruvallur District","turnout_component":9.91,"swing_component":3.65,"shift_from_admk":5.44,"shift_from_dmk":11.33,"total_stack":30.33},{"constituency_no":46,"constituency_name":"Gudiyattam (SC)","district_2021":"Vellore District","turnout_component":9.91,"swing_component":4.12,"shift_from_admk":8.99,"shift_from_dmk":7.81,"total_stack":30.83},{"constituency_no":66,"constituency_name":"Polur","district_2021":"Tiruvannamalai District","turnout_component":9.91,"swing_component":4.07,"shift_from_admk":8.6,"shift_from_dmk":8.34,"total_stack":30.92},{"constituency_no":180,"constituency_name":"Pudukkottai","district_2021":"Pudukottai District","turnout_component":9.91,"swing_component":2.71,"shift_from_admk":6.68,"shift_from_dmk":10.48,"total_stack":29.78},{"constituency_no":110,"constituency_name":"Coonoor","district_2021":"Nilgiris District","turnout_component":9.91,"swing_component":2.6,"shift_from_admk":8.55,"shift_from_dmk":8.67,"total_stack":29.73},{"constituency_no":123,"constituency_name":"Pollachi","district_2021":"Coimbatore District","turnout_component":9.91,"swing_component":3.14,"shift_from_admk":10.64,"shift_from_dmk":6.63,"total_stack":30.32},{"constituency_no":202,"constituency_name":"Rajapalayam","district_2021":"Virudhunagar District","turnout_component":9.91,"swing_component":0.29,"shift_from_admk":7.57,"shift_from_dmk":9.82,"total_stack":27.59},{"constituency_no":36,"constituency_name":"Uthiramerur","district_2021":"Kancheepuram District","turnout_component":9.91,"swing_component":2.41,"shift_from_admk":7.15,"shift_from_dmk":10.26,"total_stack":29.73},{"constituency_no":228,"constituency_name":"Radhapuram","district_2021":"Tirunelveli District","turnout_component":9.91,"swing_component":1.43,"shift_from_admk":8.0,"shift_from_dmk":9.41,"total_stack":28.75},{"constituency_no":90,"constituency_name":"Salem (South)","district_2021":"Salem District","turnout_component":9.91,"swing_component":1.84,"shift_from_admk":14.74,"shift_from_dmk":2.71,"total_stack":29.2},{"constituency_no":49,"constituency_name":"Jolarpet","district_2021":"Tirupathur District","turnout_component":9.91,"swing_component":2.98,"shift_from_admk":10.06,"shift_from_dmk":7.57,"total_stack":30.52},{"constituency_no":181,"constituency_name":"Thirumayam","district_2021":"Pudukottai District","turnout_component":9.91,"swing_component":0.14,"shift_from_admk":8.54,"shift_from_dmk":9.11,"total_stack":27.7},{"constituency_no":131,"constituency_name":"Natham","district_2021":"Dindigul District","turnout_component":9.91,"swing_component":2.85,"shift_from_admk":9.81,"shift_from_dmk":7.88,"total_stack":30.45},{"constituency_no":103,"constituency_name":"Perundurai","district_2021":"Erode District","turnout_component":9.91,"swing_component":0.29,"shift_from_admk":12.17,"shift_from_dmk":5.57,"total_stack":27.94},{"constituency_no":52,"constituency_name":"Bargur","district_2021":"Krishnagiri District","turnout_component":9.91,"swing_component":3.11,"shift_from_admk":7.64,"shift_from_dmk":10.27,"total_stack":30.93},{"constituency_no":92,"constituency_name":"Rasipuram (SC)","district_2021":"Namakkal District","turnout_component":9.91,"swing_component":2.77,"shift_from_admk":9.94,"shift_from_dmk":8.07,"total_stack":30.69},{"constituency_no":137,"constituency_name":"Kulithalai","district_2021":"Karur District","turnout_component":9.91,"swing_component":2.46,"shift_from_admk":4.87,"shift_from_dmk":13.15,"total_stack":30.39},{"constituency_no":72,"constituency_name":"Tindivanam","district_2021":"Villupuram District","turnout_component":9.91,"swing_component":2.43,"shift_from_admk":10.21,"shift_from_dmk":7.83,"total_stack":30.38},{"constituency_no":126,"constituency_name":"Madathukulam","district_2021":"Tiruppur District","turnout_component":9.91,"swing_component":2.03,"shift_from_admk":9.65,"shift_from_dmk":8.49,"total_stack":30.08},{"constituency_no":95,"constituency_name":"Paramathi-Velur","district_2021":"Namakkal District","turnout_component":9.91,"swing_component":2.09,"shift_from_admk":9.93,"shift_from_dmk":8.26,"total_stack":30.19},{"constituency_no":111,"constituency_name":"Mettupalayam","district_2021":"Coimbatore District","turnout_component":9.91,"swing_component":2.95,"shift_from_admk":11.07,"shift_from_dmk":7.13,"total_stack":31.06},{"constituency_no":179,"constituency_name":"Viralimalai","district_2021":"Pudukottai District","turnout_component":9.91,"swing_component":3.26,"shift_from_admk":12.97,"shift_from_dmk":5.24,"total_stack":31.38},{"constituency_no":115,"constituency_name":"Palladam","district_2021":"Tiruppur District","turnout_component":9.91,"swing_component":0.46,"shift_from_admk":15.03,"shift_from_dmk":3.31,"total_stack":28.71},{"constituency_no":157,"constituency_name":"Bhuvanagiri","district_2021":"Cuddalore District","turnout_component":9.91,"swing_component":3.19,"shift_from_admk":9.46,"shift_from_dmk":8.88,"total_stack":31.44},{"constituency_no":105,"constituency_name":"Anthiyur","district_2021":"Erode District","turnout_component":9.91,"swing_component":1.74,"shift_from_admk":9.73,"shift_from_dmk":8.64,"total_stack":30.02},{"constituency_no":170,"constituency_name":"Thiruvidaimarudur (SC)","district_2021":"Thanjavur District","turnout_component":9.91,"swing_component":2.3,"shift_from_admk":7.95,"shift_from_dmk":10.51,"total_stack":30.67},{"constituency_no":225,"constituency_name":"Ambasamudram","district_2021":"Tirunelveli District","turnout_component":9.91,"swing_component":0.83,"shift_from_admk":13.13,"shift_from_dmk":5.38,"total_stack":29.25},{"constituency_no":54,"constituency_name":"Veppanahalli","district_2021":"Krishnagiri District","turnout_component":9.91,"swing_component":1.88,"shift_from_admk":9.04,"shift_from_dmk":9.58,"total_stack":30.41},{"constituency_no":117,"constituency_name":"Kavundampalayam","district_2021":"Coimbatore District","turnout_component":9.91,"swing_component":0.1,"shift_from_admk":10.7,"shift_from_dmk":7.95,"total_stack":28.66},{"constituency_no":156,"constituency_name":"Kurinjipadi","district_2021":"Cuddalore District","turnout_component":9.91,"swing_component":2.76,"shift_from_admk":3.97,"shift_from_dmk":14.67,"total_stack":31.31},{"constituency_no":200,"constituency_name":"Bodinayakanur","district_2021":"Theni District","turnout_component":9.91,"swing_component":1.18,"shift_from_admk":12.23,"shift_from_dmk":6.43,"total_stack":29.75},{"constituency_no":32,"constituency_name":"Chengalpattu","district_2021":"Chengalpattu District","turnout_component":9.91,"swing_component":0.36,"shift_from_admk":4.8,"shift_from_dmk":13.93,"total_stack":29.0},{"constituency_no":215,"constituency_name":"Tiruchendur","district_2021":"Thoothukudi District","turnout_component":9.91,"swing_component":0.5,"shift_from_admk":2.7,"shift_from_dmk":16.24,"total_stack":29.35},{"constituency_no":41,"constituency_name":"Ranipet","district_2021":"Ranipet District","turnout_component":9.91,"swing_component":1.71,"shift_from_admk":6.88,"shift_from_dmk":12.33,"total_stack":30.83},{"constituency_no":35,"constituency_name":"Maduranthakam (SC)","district_2021":"Chengalpattu District","turnout_component":9.91,"swing_component":1.61,"shift_from_admk":9.67,"shift_from_dmk":9.55,"total_stack":30.74},{"constituency_no":104,"constituency_name":"Bhavani","district_2021":"Erode District","turnout_component":9.91,"swing_component":0.9,"shift_from_admk":15.1,"shift_from_dmk":4.13,"total_stack":30.04},{"constituency_no":53,"constituency_name":"Krishnagiri","district_2021":"Krishnagiri District","turnout_component":9.91,"swing_component":1.27,"shift_from_admk":9.17,"shift_from_dmk":10.11,"total_stack":30.46},{"constituency_no":77,"constituency_name":"Ulundurpettai","district_2021":"Kallakurichi District","turnout_component":9.91,"swing_component":1.79,"shift_from_admk":9.57,"shift_from_dmk":9.71,"total_stack":30.98},{"constituency_no":83,"constituency_name":"Yercaud (ST)","district_2021":"Salem District","turnout_component":9.91,"swing_component":1.37,"shift_from_admk":13.87,"shift_from_dmk":5.45,"total_stack":30.6},{"constituency_no":89,"constituency_name":"Salem (North)","district_2021":"Salem District","turnout_component":9.91,"swing_component":0.63,"shift_from_admk":7.69,"shift_from_dmk":11.69,"total_stack":29.92},{"constituency_no":122,"constituency_name":"Kinathukadavu","district_2021":"Coimbatore District","turnout_component":9.91,"swing_component":0.08,"shift_from_admk":9.96,"shift_from_dmk":9.46,"total_stack":29.41},{"constituency_no":154,"constituency_name":"Panruti","district_2021":"Cuddalore District","turnout_component":9.91,"swing_component":1.83,"shift_from_admk":9.57,"shift_from_dmk":9.88,"total_stack":31.19},{"constituency_no":149,"constituency_name":"Ariyalur","district_2021":"Ariyalur District","turnout_component":9.91,"swing_component":1.08,"shift_from_admk":9.71,"shift_from_dmk":9.91,"total_stack":30.61},{"constituency_no":81,"constituency_name":"Gangavalli (SC)","district_2021":"Salem District","turnout_component":9.91,"swing_component":1.2,"shift_from_admk":11.1,"shift_from_dmk":8.75,"total_stack":30.96},{"constituency_no":91,"constituency_name":"Veerapandi","district_2021":"Salem District","turnout_component":9.91,"swing_component":0.85,"shift_from_admk":13.52,"shift_from_dmk":6.35,"total_stack":30.63},{"constituency_no":67,"constituency_name":"Arani","district_2021":"Tiruvannamalai District","turnout_component":9.91,"swing_component":0.94,"shift_from_admk":11.09,"shift_from_dmk":8.88,"total_stack":30.82},{"constituency_no":127,"constituency_name":"Palani","district_2021":"Dindigul District","turnout_component":9.91,"swing_component":0.76,"shift_from_admk":3.79,"shift_from_dmk":16.21,"total_stack":30.67},{"constituency_no":62,"constituency_name":"Chengam (SC)","district_2021":"Tiruvannamalai District","turnout_component":9.91,"swing_component":0.39,"shift_from_admk":7.7,"shift_from_dmk":12.75,"total_stack":30.75}];
+    const historical = new Map([{"constituency_no":4,"winner_vote_pct_2016":39.02,"winner_vote_pct_2021":50.27},{"constituency_no":6,"winner_vote_pct_2016":39.92,"winner_vote_pct_2021":49.94},{"constituency_no":9,"winner_vote_pct_2016":45.43,"winner_vote_pct_2021":50.04},{"constituency_no":10,"winner_vote_pct_2016":43.25,"winner_vote_pct_2021":44.34},{"constituency_no":11,"winner_vote_pct_2016":55.87,"winner_vote_pct_2021":51.2},{"constituency_no":12,"winner_vote_pct_2016":42.39,"winner_vote_pct_2021":52.53},{"constituency_no":13,"winner_vote_pct_2016":54.25,"winner_vote_pct_2021":60.86},{"constituency_no":14,"winner_vote_pct_2016":43.96,"winner_vote_pct_2021":52.83},{"constituency_no":15,"winner_vote_pct_2016":45.25,"winner_vote_pct_2021":61.13},{"constituency_no":16,"winner_vote_pct_2016":45.64,"winner_vote_pct_2021":57.71},{"constituency_no":21,"winner_vote_pct_2016":41.59,"winner_vote_pct_2021":48.49},{"constituency_no":22,"winner_vote_pct_2016":38.51,"winner_vote_pct_2021":43.97},{"constituency_no":23,"winner_vote_pct_2016":47.18,"winner_vote_pct_2021":50.02},{"constituency_no":24,"winner_vote_pct_2016":37.47,"winner_vote_pct_2021":40.57},{"constituency_no":27,"winner_vote_pct_2016":42.53,"winner_vote_pct_2021":44.18},{"constituency_no":28,"winner_vote_pct_2016":44.64,"winner_vote_pct_2021":49.12},{"constituency_no":30,"winner_vote_pct_2016":44.94,"winner_vote_pct_2021":47.49},{"constituency_no":31,"winner_vote_pct_2016":43.27,"winner_vote_pct_2021":46.93},{"constituency_no":32,"winner_vote_pct_2016":45.11,"winner_vote_pct_2021":47.64},{"constituency_no":35,"winner_vote_pct_2016":41.43,"winner_vote_pct_2021":46.62},{"constituency_no":36,"winner_vote_pct_2016":43.02,"winner_vote_pct_2021":44.38},{"constituency_no":40,"winner_vote_pct_2016":50.9,"winner_vote_pct_2021":45.71},{"constituency_no":41,"winner_vote_pct_2016":42.85,"winner_vote_pct_2021":49.79},{"constituency_no":43,"winner_vote_pct_2016":51.53,"winner_vote_pct_2021":46.86},{"constituency_no":46,"winner_vote_pct_2016":48.56,"winner_vote_pct_2021":47.45},{"constituency_no":49,"winner_vote_pct_2016":45.57,"winner_vote_pct_2021":45.57},{"constituency_no":52,"winner_vote_pct_2016":42.89,"winner_vote_pct_2021":49.17},{"constituency_no":53,"winner_vote_pct_2016":43.8,"winner_vote_pct_2021":45.38},{"constituency_no":54,"winner_vote_pct_2016":46.01,"winner_vote_pct_2021":45.87},{"constituency_no":57,"winner_vote_pct_2016":40.34,"winner_vote_pct_2021":53.28},{"constituency_no":62,"winner_vote_pct_2016":45.6,"winner_vote_pct_2021":48.26},{"constituency_no":66,"winner_vote_pct_2016":34.02,"winner_vote_pct_2021":48.38},{"constituency_no":67,"winner_vote_pct_2016":44.89,"winner_vote_pct_2021":46.5},{"constituency_no":72,"winner_vote_pct_2016":35.33,"winner_vote_pct_2021":47.74},{"constituency_no":77,"winner_vote_pct_2016":36.04,"winner_vote_pct_2021":47.15},{"constituency_no":78,"winner_vote_pct_2016":47.08,"winner_vote_pct_2021":52.96},{"constituency_no":81,"winner_vote_pct_2016":42.22,"winner_vote_pct_2021":48.02},{"constituency_no":83,"winner_vote_pct_2016":45.18,"winner_vote_pct_2021":50.88},{"constituency_no":89,"winner_vote_pct_2016":45.14,"winner_vote_pct_2021":46.17},{"constituency_no":90,"winner_vote_pct_2016":51.39,"winner_vote_pct_2021":48.76},{"constituency_no":91,"winner_vote_pct_2016":45.86,"winner_vote_pct_2021":49.92},{"constituency_no":92,"winner_vote_pct_2016":46.5,"winner_vote_pct_2021":46.08},{"constituency_no":93,"winner_vote_pct_2016":48.09,"winner_vote_pct_2021":45.51},{"constituency_no":95,"winner_vote_pct_2016":42.45,"winner_vote_pct_2021":46.83},{"constituency_no":97,"winner_vote_pct_2016":55.2,"winner_vote_pct_2021":49.92},{"constituency_no":99,"winner_vote_pct_2016":43.46,"winner_vote_pct_2021":49.01},{"constituency_no":103,"winner_vote_pct_2016":44.05,"winner_vote_pct_2021":44.84},{"constituency_no":104,"winner_vote_pct_2016":45.38,"winner_vote_pct_2021":50.11},{"constituency_no":105,"winner_vote_pct_2016":42.21,"winner_vote_pct_2021":44.84},{"constituency_no":109,"winner_vote_pct_2016":47.39,"winner_vote_pct_2021":46.65},{"constituency_no":110,"winner_vote_pct_2016":45.71,"winner_vote_pct_2021":45.49},{"constituency_no":111,"winner_vote_pct_2016":44.41,"winner_vote_pct_2021":46.75},{"constituency_no":112,"winner_vote_pct_2016":48.11,"winner_vote_pct_2021":55.16},{"constituency_no":114,"winner_vote_pct_2016":44.68,"winner_vote_pct_2021":43.31},{"constituency_no":115,"winner_vote_pct_2016":47.01,"winner_vote_pct_2021":48.53},{"constituency_no":117,"winner_vote_pct_2016":40.7,"winner_vote_pct_2021":43.78},{"constituency_no":118,"winner_vote_pct_2016":41.05,"winner_vote_pct_2021":40.16},{"constituency_no":121,"winner_vote_pct_2016":40.02,"winner_vote_pct_2021":40.22},{"constituency_no":122,"winner_vote_pct_2016":42.81,"winner_vote_pct_2021":43.68},{"constituency_no":123,"winner_vote_pct_2016":46.59,"winner_vote_pct_2021":45.44},{"constituency_no":126,"winner_vote_pct_2016":44.66,"winner_vote_pct_2021":46.35},{"constituency_no":127,"winner_vote_pct_2016":50.66,"winner_vote_pct_2021":52.86},{"constituency_no":128,"winner_vote_pct_2016":64.26,"winner_vote_pct_2021":54.51},{"constituency_no":130,"winner_vote_pct_2016":48.99,"winner_vote_pct_2021":49.49},{"constituency_no":131,"winner_vote_pct_2016":45.32,"winner_vote_pct_2021":47.84},{"constituency_no":137,"winner_vote_pct_2016":48.85,"winner_vote_pct_2021":51.06},{"constituency_no":139,"winner_vote_pct_2016":48.09,"winner_vote_pct_2021":47.41},{"constituency_no":140,"winner_vote_pct_2016":51.3,"winner_vote_pct_2021":64.52},{"constituency_no":142,"winner_vote_pct_2016":46.98,"winner_vote_pct_2021":53.51},{"constituency_no":143,"winner_vote_pct_2016":46.8,"winner_vote_pct_2021":48.59},{"constituency_no":144,"winner_vote_pct_2016":46.17,"winner_vote_pct_2021":59.14},{"constituency_no":146,"winner_vote_pct_2016":48.1,"winner_vote_pct_2021":49.91},{"constituency_no":147,"winner_vote_pct_2016":45.27,"winner_vote_pct_2021":50.87},{"constituency_no":148,"winner_vote_pct_2016":38.15,"winner_vote_pct_2021":47.26},{"constituency_no":149,"winner_vote_pct_2016":41.94,"winner_vote_pct_2021":46.16},{"constituency_no":154,"winner_vote_pct_2016":39.01,"winner_vote_pct_2021":47.6},{"constituency_no":155,"winner_vote_pct_2016":41.07,"winner_vote_pct_2021":46.46},{"constituency_no":156,"winner_vote_pct_2016":44.03,"winner_vote_pct_2021":51.04},{"constituency_no":157,"winner_vote_pct_2016":31.73,"winner_vote_pct_2021":48.92},{"constituency_no":160,"winner_vote_pct_2016":43.05,"winner_vote_pct_2021":49.16},{"constituency_no":167,"winner_vote_pct_2016":48.71,"winner_vote_pct_2021":45.11},{"constituency_no":168,"winner_vote_pct_2016":61.73,"winner_vote_pct_2021":52.29},{"constituency_no":170,"winner_vote_pct_2016":41.93,"winner_vote_pct_2021":48.26},{"constituency_no":171,"winner_vote_pct_2016":45.04,"winner_vote_pct_2021":48.62},{"constituency_no":174,"winner_vote_pct_2016":54.37,"winner_vote_pct_2021":53.25},{"constituency_no":175,"winner_vote_pct_2016":46.87,"winner_vote_pct_2021":46.95},{"constituency_no":177,"winner_vote_pct_2016":45.65,"winner_vote_pct_2021":52.17},{"constituency_no":179,"winner_vote_pct_2016":49.69,"winner_vote_pct_2021":52.83},{"constituency_no":180,"winner_vote_pct_2016":39.19,"winner_vote_pct_2021":47.7},{"constituency_no":181,"winner_vote_pct_2016":45.58,"winner_vote_pct_2021":41.0},{"constituency_no":182,"winner_vote_pct_2016":46.17,"winner_vote_pct_2021":51.17},{"constituency_no":185,"winner_vote_pct_2016":55.72,"winner_vote_pct_2021":49.19},{"constituency_no":187,"winner_vote_pct_2016":48.45,"winner_vote_pct_2021":44.01},{"constituency_no":189,"winner_vote_pct_2016":50.62,"winner_vote_pct_2021":51.59},{"constituency_no":190,"winner_vote_pct_2016":52.33,"winner_vote_pct_2021":48.04},{"constituency_no":192,"winner_vote_pct_2016":42.75,"winner_vote_pct_2021":42.49},{"constituency_no":193,"winner_vote_pct_2016":42.55,"winner_vote_pct_2021":48.99},{"constituency_no":194,"winner_vote_pct_2016":44.81,"winner_vote_pct_2021":41.59},{"constituency_no":197,"winner_vote_pct_2016":52.88,"winner_vote_pct_2021":33.53},{"constituency_no":198,"winner_vote_pct_2016":51.93,"winner_vote_pct_2021":44.64},{"constituency_no":199,"winner_vote_pct_2016":46.94,"winner_vote_pct_2021":45.71},{"constituency_no":200,"winner_vote_pct_2016":49.38,"winner_vote_pct_2021":46.58},{"constituency_no":201,"winner_vote_pct_2016":46.94,"winner_vote_pct_2021":51.81},{"constituency_no":202,"winner_vote_pct_2016":43.82,"winner_vote_pct_2021":41.5},{"constituency_no":204,"winner_vote_pct_2016":40.65,"winner_vote_pct_2021":38.68},{"constituency_no":207,"winner_vote_pct_2016":49.41,"winner_vote_pct_2021":53.18},{"constituency_no":208,"winner_vote_pct_2016":53.61,"winner_vote_pct_2021":59.15},{"constituency_no":209,"winner_vote_pct_2016":46.89,"winner_vote_pct_2021":46.59},{"constituency_no":213,"winner_vote_pct_2016":46.79,"winner_vote_pct_2021":54.05},{"constituency_no":214,"winner_vote_pct_2016":46.46,"winner_vote_pct_2021":49.0},{"constituency_no":215,"winner_vote_pct_2016":52.97,"winner_vote_pct_2021":50.58},{"constituency_no":219,"winner_vote_pct_2016":44.36,"winner_vote_pct_2021":38.92},{"constituency_no":223,"winner_vote_pct_2016":45.98,"winner_vote_pct_2021":36.44},{"constituency_no":225,"winner_vote_pct_2016":45.8,"winner_vote_pct_2021":47.96},{"constituency_no":226,"winner_vote_pct_2016":43.62,"winner_vote_pct_2021":55.32},{"constituency_no":228,"winner_vote_pct_2016":40.62,"winner_vote_pct_2021":43.95},{"constituency_no":229,"winner_vote_pct_2016":42.41,"winner_vote_pct_2021":48.8},{"constituency_no":232,"winner_vote_pct_2016":47.2,"winner_vote_pct_2021":51.57}].map((d) => [d.constituency_no, d]));
+    const partyWinners = new Map([{"constituency_no":4,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":6,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":9,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":10,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":11,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":12,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":13,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":14,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":15,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":16,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":21,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":22,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":23,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":24,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":27,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":28,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":30,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":31,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":32,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":35,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":36,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":40,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":41,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":43,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":46,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":49,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":52,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":53,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":54,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":57,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":62,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":66,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":67,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":72,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":77,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":78,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":81,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":83,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":89,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":90,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":91,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":92,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":93,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":95,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":97,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":99,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":103,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":104,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":105,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":109,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":110,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":111,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":112,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":114,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":115,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":117,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":118,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":121,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":122,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":123,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":126,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":127,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":128,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":130,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":131,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":137,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":139,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":140,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":142,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":143,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":144,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":146,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":147,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":148,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":149,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":154,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":155,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":156,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":157,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":160,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":167,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":168,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":170,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":171,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":174,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":175,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":177,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":179,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":180,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":181,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":182,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":185,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":187,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":189,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":190,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":192,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":193,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":194,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":197,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":198,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":199,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":200,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":201,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":202,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":204,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":207,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":208,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":209,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":213,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":214,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":215,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":219,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":223,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":225,"winner_party_2016":"ADMK","winner_party_2021":"ADMK"},{"constituency_no":226,"winner_party_2016":"DMK","winner_party_2021":"DMK"},{"constituency_no":228,"winner_party_2016":"ADMK","winner_party_2021":"DMK"},{"constituency_no":229,"winner_party_2016":"DMK","winner_party_2021":"ADMK"},{"constituency_no":232,"winner_party_2016":"DMK","winner_party_2021":"DMK"}].map((d) => [d.constituency_no, d]));
+    data.forEach((d) => {
+      const hist = historical.get(d.constituency_no) || {};
+      const party = partyWinners.get(d.constituency_no) || {};
+      d.winner_vote_pct_2016 = hist.winner_vote_pct_2016 ?? null;
+      d.winner_vote_pct_2021 = hist.winner_vote_pct_2021 ?? null;
+      d.winner_party_2016 = party.winner_party_2016 ?? '';
+      d.winner_party_2021 = party.winner_party_2021 ?? '';
+    });
+
+    const svg = document.getElementById('chart');
+    const svg2016 = document.getElementById('chart2016');
+    const svg2021 = document.getElementById('chart2021');
+    const tooltip = document.getElementById('tooltip');
+
+    const width = 5200;
+    const height = 760;
+    const margin = { top: 20, right: 30, bottom: 200, left: 70 };
+    const plotWidth = width - margin.left - margin.right;
+    const plotHeight = height - margin.top - margin.bottom;
+    const maxY = 40;
+    const barWidth = 30;
+    const gap = 10;
+
+    const ns = "http://www.w3.org/2000/svg";
+    const partyColors = {
+      ADMK: 'var(--admk)',
+      DMK: 'var(--dmk)'
+    };
+
+    function yScale(v) {
+      return margin.top + plotHeight - (v / maxY) * plotHeight;
+    }
+
+    function xPos(i) {
+      return margin.left + i * (barWidth + gap);
+    }
+
+    function addEl(name, attrs = {}, parent = svg) {
+      const el = document.createElementNS(ns, name);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      parent.appendChild(el);
+      return el;
+    }
+
+    for (let t = 0; t <= maxY; t += 5) {
+      const y = yScale(t);
+      addEl('line', { x1: margin.left, y1: y, x2: width - margin.right, y2: y, class: 'grid-line' });
+      const label = addEl('text', { x: margin.left - 12, y: y + 4, 'text-anchor': 'end', class: 'axis' });
+      label.textContent = t + '%';
+    }
+
+    addEl('line', {
+      x1: margin.left,
+      y1: margin.top + plotHeight,
+      x2: width - margin.right,
+      y2: margin.top + plotHeight,
+      class: 'axis-line'
+    });
+
+    addEl('line', {
+      x1: margin.left,
+      y1: margin.top,
+      x2: margin.left,
+      y2: margin.top + plotHeight,
+      class: 'axis-line'
+    });
+
+    const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
+    const keys = ['turnout_component', 'swing_component', 'shift_from_admk', 'shift_from_dmk'];
+
+    data.forEach((d, i) => {
+      const x = xPos(i);
+      let base = 0;
+
+      keys.forEach((key, idx) => {
+        const value = d[key];
+        if (value <= 0) return;
+        const y1 = yScale(base + value);
+        const y0 = yScale(base);
+        const rect = addEl('rect', {
+          x,
+          y: y1,
+          width: barWidth,
+          height: y0 - y1,
+          fill: colors[idx],
+          class: 'bar',
+          rx: 2
+        });
+
+        rect.addEventListener('mousemove', (event) => {
+          tooltip.style.opacity = 1;
+          tooltip.style.left = `${event.clientX}px`;
+          tooltip.style.top = `${event.clientY}px`;
+          tooltip.innerHTML = `
+            <strong>${d.constituency_name}</strong><br>
+            No. ${d.constituency_no} · ${d.district_2021}<br>
+            11% turnout: ${d.turnout_component.toFixed(2)} pp<br>
+            Swing: ${d.swing_component.toFixed(2)} pp<br>
+            Shift from ADMK: ${d.shift_from_admk.toFixed(2)} pp<br>
+            Shift from DMK: ${d.shift_from_dmk.toFixed(2)} pp<br>
+            Total stack: ${d.total_stack.toFixed(2)} pp
+          `;
+        });
+
+        rect.addEventListener('mouseleave', () => {
+          tooltip.style.opacity = 0;
+        });
+
+        base += value;
+      });
+
+      const tick = addEl('text', {
+        x: x + barWidth / 2,
+        y: margin.top + plotHeight + 12,
+        transform: `rotate(-65 ${x + barWidth / 2} ${margin.top + plotHeight + 12})`,
+        'text-anchor': 'end',
+        class: 'tick-label'
+      });
+      tick.textContent = `${d.constituency_no}. ${d.constituency_name}`;
+    });
+
+    const yTitle = addEl('text', {
+      x: 18,
+      y: margin.top + plotHeight / 2,
+      transform: `rotate(-90 18 ${margin.top + plotHeight / 2})`,
+      'text-anchor': 'middle',
+      class: 'axis'
+    });
+    yTitle.textContent = 'Percentage points';
+
+    function renderSimpleBarChart(targetSvg, valueKey, partyKey, title) {
+      const simpleWidth = 5200;
+      const simpleHeight = 420;
+      const simpleMargin = { top: 20, right: 30, bottom: 200, left: 70 };
+      const simplePlotHeight = simpleHeight - simpleMargin.top - simpleMargin.bottom;
+      const simpleMaxY = 70;
+
+      function addSimple(name, attrs = {}, parent = targetSvg) {
+        const el = document.createElementNS(ns, name);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        parent.appendChild(el);
+        return el;
+      }
+
+      function simpleYScale(v) {
+        return simpleMargin.top + simplePlotHeight - (v / simpleMaxY) * simplePlotHeight;
+      }
+
+      for (let t = 0; t <= simpleMaxY; t += 10) {
+        const y = simpleYScale(t);
+        addSimple('line', { x1: simpleMargin.left, y1: y, x2: simpleWidth - simpleMargin.right, y2: y, class: 'grid-line' });
+        const label = addSimple('text', { x: simpleMargin.left - 12, y: y + 4, 'text-anchor': 'end', class: 'axis' });
+        label.textContent = t + '%';
+      }
+
+      addSimple('line', {
+        x1: simpleMargin.left,
+        y1: simpleMargin.top + simplePlotHeight,
+        x2: simpleWidth - simpleMargin.right,
+        y2: simpleMargin.top + simplePlotHeight,
+        class: 'axis-line'
+      });
+
+      addSimple('line', {
+        x1: simpleMargin.left,
+        y1: simpleMargin.top,
+        x2: simpleMargin.left,
+        y2: simpleMargin.top + simplePlotHeight,
+        class: 'axis-line'
+      });
+
+      data.forEach((d, i) => {
+        const value = d[valueKey];
+        const x = xPos(i);
+        const y = simpleYScale(value || 0);
+        const rect = addSimple('rect', {
+          x,
+          y,
+          width: barWidth,
+          height: simpleMargin.top + simplePlotHeight - y,
+          fill: partyColors[d[partyKey]] || '#6b7280',
+          class: 'bar',
+          rx: 2
+        });
+
+        rect.addEventListener('mousemove', (event) => {
+          tooltip.style.opacity = 1;
+          tooltip.style.left = `${event.clientX}px`;
+          tooltip.style.top = `${event.clientY}px`;
+          tooltip.innerHTML = `
+            <strong>${d.constituency_name}</strong><br>
+            No. ${d.constituency_no} · ${d.district_2021}<br>
+            Winner: ${d[partyKey] || 'N/A'}<br>
+            ${title}: ${(value || 0).toFixed(2)}%
+          `;
+        });
+
+        rect.addEventListener('mouseleave', () => {
+          tooltip.style.opacity = 0;
+        });
+
+        const tick = addSimple('text', {
+          x: x + barWidth / 2,
+          y: simpleMargin.top + simplePlotHeight + 12,
+          transform: `rotate(-65 ${x + barWidth / 2} ${simpleMargin.top + simplePlotHeight + 12})`,
+          'text-anchor': 'end',
+          class: 'tick-label'
+        });
+        tick.textContent = `${d.constituency_no}. ${d.constituency_name}`;
+      });
+
+      const simpleYTitle = addSimple('text', {
+        x: 18,
+        y: simpleMargin.top + simplePlotHeight / 2,
+        transform: `rotate(-90 18 ${simpleMargin.top + simplePlotHeight / 2})`,
+        'text-anchor': 'middle',
+        class: 'axis'
+      });
+      simpleYTitle.textContent = 'Winning party vote %';
+    }
+
+    renderSimpleBarChart(svg2016, 'winner_vote_pct_2016', 'winner_party_2016', '2016 winning party vote');
+    renderSimpleBarChart(svg2021, 'winner_vote_pct_2021', 'winner_party_2021', '2021 winning party vote');
+  </script>
+</body>
+</html>

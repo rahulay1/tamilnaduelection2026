@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil Nadu 2026: What 2016-2021 Swing Patterns Suggest About a TVK Opening</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5b6875;
+      --accent: #9a3412;
+      --accent-2: #0f766e;
+      --line: #e8dcc8;
+      --shadow: 0 20px 50px rgba(56, 44, 24, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(154, 52, 18, 0.08), transparent 28%),
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.08), transparent 24%),
+        linear-gradient(180deg, #f3ede2 0%, var(--bg) 100%);
+      line-height: 1.7;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(255, 253, 248, 0.96), rgba(255, 248, 237, 0.98));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 42px 32px 34px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f6dfd5;
+      color: var(--accent);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+      margin: 0 0 14px;
+      color: #14202b;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.5rem);
+      max-width: 14ch;
+    }
+
+    h2 {
+      margin-top: 34px;
+      font-size: 1.6rem;
+    }
+
+    h3 {
+      margin-top: 26px;
+      font-size: 1.18rem;
+    }
+
+    .dek {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 65ch;
+      margin: 16px 0 0;
+    }
+
+    .meta {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+    }
+
+    article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 34px 32px 40px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 1.04rem;
+    }
+
+    ul {
+      margin: 0 0 18px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .callout,
+    .numbers,
+    .method {
+      border-left: 4px solid var(--accent);
+      background: #fff7f1;
+      padding: 18px 18px 16px;
+      border-radius: 14px;
+      margin: 22px 0;
+    }
+
+    .numbers {
+      border-left-color: var(--accent-2);
+      background: #f2fbf9;
+    }
+
+    .method {
+      border-left-color: #7c3aed;
+      background: #f7f3ff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fffdfa;
+      padding: 18px;
+    }
+
+    .card strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 26px;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    caption,
+    .figure-caption {
+      margin: 0 0 10px;
+      text-align: left;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .figure-caption {
+      margin: 10px 2px 0;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background: #f3eee6;
+      padding: 0.15em 0.4em;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+
+    .footer-note {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .embed-frame {
+      margin: 22px 0 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .embed-frame iframe {
+      display: block;
+      width: 100%;
+      height: 1900px;
+      border: 0;
+      background: #fff;
+    }
+
+    .embed-frame.embed-short iframe {
+      height: 720px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      article {
+        padding: 24px 20px 28px;
+        border-radius: 22px;
+      }
+
+      .wrap {
+        padding: 18px 12px 48px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Tamil Nadu Election Analysis</div>
+      <h1>What 2016-2021 swing patterns may tell us about a TVK opening in 2026</h1>
+      <p class="dek">
+        This is not a prediction of the 2026 Tamil Nadu Assembly result. It is a constituency-level scenario analysis built from the last two completed Assembly elections, with a specific question in mind: where could a new entrant like TVK become competitive if it absorbs both new turnout and part of the historical swing between ADMK and DMK?
+      </p>
+      <p class="meta">Prepared from constituency-level 2016 and 2021 results, plus scenario modelling files generated in this project workspace.</p>
+    </section>
+
+    <article>
+      <h2>Why this question matters</h2>
+      <p>
+        Tamil Nadu’s electoral system rewards concentrated breakthroughs, not diffuse visibility. A party can look strong in headlines and still fail to convert that into Assembly seats. That is why the right question is not simply whether TVK can attract attention statewide. The right question is where, and under what shift assumptions, TVK can overtake both ADMK and DMK in individual constituencies.
+      </p>
+      <p>
+        To answer that, I used the completed 2016 and 2021 Assembly elections as the historical base. ADMK won in 2016. DMK led the 2021 result. Those two elections make it possible to observe where vote shares increased, where winners changed, and where the ADMK-DMK contest produced measurable swing.
+      </p>
+
+      <div class="numbers">
+        <strong>Core facts used in this analysis</strong>
+        <ul>
+          <li>There are <code>234</code> Assembly constituencies in Tamil Nadu.</li>
+          <li>A majority requires winning <code>118</code> seats.</li>
+          <li>The last two completed Assembly elections in the dataset are <code>2016</code> and <code>2021</code>.</li>
+          <li>The 2026 modelling here uses historical swing and scenario assumptions, not official 2026 constituency results.</li>
+        </ul>
+      </div>
+
+      <h2>What data was available</h2>
+      <p>
+        The cleanest constituency-level data available in the workspace is for the 2016 and 2021 Tamil Nadu Assembly elections. For both years, we extracted winner and runner-up vote totals and vote percentages for all 234 seats. The 2021 file also includes turnout percentages. That gives us a usable two-election structure for measuring shifts, but not a complete all-candidate party matrix in every constituency.
+      </p>
+      <p>
+        That limitation matters because some constituencies do not expose both ADMK and DMK as top-two finishers in the extracted dataset. Wherever both parties could be measured directly, I classified the estimate as <code>measured</code>. Where that was not possible, I used a weaker fallback method and labeled it accordingly.
+      </p>
+
+      <h2>What the 2016-2021 comparison shows</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>112</strong>
+          Constituencies where the winning party changed between 2016 and 2021.
+        </div>
+        <div class="card">
+          <strong>122</strong>
+          Constituencies where the winning party stayed the same.
+        </div>
+        <div class="card">
+          <strong>121</strong>
+          Constituencies where ADMK-DMK swing could be measured cleanly enough for the scenario model.
+        </div>
+      </div>
+
+      <p>
+        That is already a useful signal. Tamil Nadu is not electorally frozen. A large number of seats changed hands between the last two completed Assembly elections. But not every change is equally informative for a future three-way fight. The most informative seats are the ones where ADMK and DMK both have observable vote shares and where swing is not just noise.
+      </p>
+
+      <h2>The scenario assumption used for TVK</h2>
+      <div class="method">
+        <strong>Scenario, not forecast.</strong>
+        <p>
+          The modelling asks: what happens if the measurable swing between ADMK and DMK from 2016 to 2021 migrates toward TVK, and what happens if the extra turnout we are assuming is also captured by TVK?
+        </p>
+        <ul>
+          <li>Base reference year for party shares: <code>2021</code></li>
+          <li>Additional turnout assumption: <code>11%</code>, assigned to TVK in the scenario</li>
+          <li>Historical swing assumption: measurable ADMK↔DMK swing is redirected to TVK</li>
+        </ul>
+      </div>
+
+      <p>
+        This is intentionally aggressive. It is designed to show where a TVK opening might exist under favorable transfer assumptions, not to claim that such a transfer will happen automatically.
+      </p>
+
+      <h2>Headline result from the all-234 scenario</h2>
+      <p>
+        When the scenario is extended across all 234 constituencies, the weighted statewide three-party shares in the model come out to roughly:
+      </p>
+
+      <table>
+        <caption>Table 1. Modeled all-234 statewide vote shares under the TVK scenario.</caption>
+        <thead>
+          <tr>
+            <th>Party</th>
+            <th>Scenario share of total votes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ADMK</td>
+            <td>29.59%</td>
+          </tr>
+          <tr>
+            <td>DMK</td>
+            <td>31.92%</td>
+          </tr>
+          <tr>
+            <td>TVK</td>
+            <td>12.22%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        That is the first important finding. Even under a favorable assumption, a statewide TVK vote share does not automatically convert into a majority seat map. The real question is where TVK can overtake both legacy parties locally.
+      </p>
+
+      <h2>Where TVK looks strongest</h2>
+      <p>
+        I ranked all constituencies by modeled TVK vote share and then separated the stronger <code>measured</code> seats from the weaker fallback seats. The highest-ranked measured seats form the most plausible first-wave target list.
+      </p>
+
+      <table>
+        <caption>Table 2. Highest-ranked measured constituencies by modeled TVK share.</caption>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Constituency</th>
+            <th>ADMK</th>
+            <th>DMK</th>
+            <th>TVK</th>
+            <th>Quality</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Dr. Radhakrishnan Nagar</td>
+            <td>25.67%</td>
+            <td>25.66%</td>
+            <td>30.38%</td>
+            <td>Measured</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Thiru-Vi-Ka-Nagar (SC)</td>
+            <td>18.00%</td>
+            <td>37.63%</td>
+            <td>27.35%</td>
+            <td>Measured</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Thanjavur</td>
+            <td>26.18%</td>
+            <td>30.59%</td>
+            <td>27.30%</td>
+            <td>Measured</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Vilathikulam</td>
+            <td>27.92%</td>
+            <td>32.78%</td>
+            <td>25.82%</td>
+            <td>Measured</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Manachanallur</td>
+            <td>25.97%</td>
+            <td>37.74%</td>
+            <td>25.45%</td>
+            <td>Measured</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        In the current scenario file, only Dr. Radhakrishnan Nagar is an outright measured TVK lead without any extra shift beyond the baseline assumptions. That matters because it means the majority story is not about immediate statewide takeover. It is about a long tail of seats where TVK needs additional targeted vote transfer to become competitive.
+      </p>
+
+      <h2>Embedded constituency charts</h2>
+      <p>
+        The three charts below are embedded directly into this post. They keep the same constituency order throughout, using the original TVK-opportunity ranking from the model: the leftmost seat is the one with the highest modeled TVK share under the scenario assumptions.
+      </p>
+      <p>
+        The first chart decomposes the modeled TVK opportunity into four components: the assumed turnout increase, the redirected historical swing, and the additional minimum shift required from ADMK and DMK for TVK to become the leading party in that seat. The next two charts show the historical winning-party vote percentage in 2016 and 2021, with <code>ADMK</code> shown in blue and <code>DMK</code> shown in maroon.
+      </p>
+
+      <div class="embed-frame">
+        <iframe
+          src="chart_tvk_top_118_stacked.html"
+          title="TVK target constituency charts"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div class="figure-caption">
+        Figure 1. Three aligned constituency charts for the top 118 target seats: modeled TVK opportunity decomposition, 2016 winning-party vote share, and 2021 winning-party vote share. The x-order is the original TVK-opportunity ranking from the model.
+      </div>
+
+      <p>
+        Read carefully, these charts make two things obvious. First, the top of the TVK ranking is not a list of externally confirmed TVK-winning seats; it is a list of seats where the scenario model gives TVK the most favorable arithmetic. Second, the historical winner-share charts underneath help separate seats where the old two-party structure was already soft from seats where one of the legacy parties still had a much stronger winning base.
+      </p>
+
+      <h2>How much shift is needed for TVK to win seat by seat?</h2>
+      <p>
+        I then calculated, for each constituency, the minimum combined percentage-point shift from ADMK and/or DMK to TVK required for TVK to become the leading party in that seat. This produces a ranked target list rather than a one-size-fits-all statewide threshold.
+      </p>
+
+      <table>
+        <caption>Table 3. Easiest measured seats for TVK by minimum combined shift required.</caption>
+        <thead>
+          <tr>
+            <th>Constituency</th>
+            <th>Shift from ADMK</th>
+            <th>Shift from DMK</th>
+            <th>Minimum combined shift</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dr. Radhakrishnan Nagar</td>
+            <td>0.00</td>
+            <td>0.00</td>
+            <td>0.01</td>
+          </tr>
+          <tr>
+            <td>Thanjavur</td>
+            <td>0.00</td>
+            <td>1.65</td>
+            <td>1.65</td>
+          </tr>
+          <tr>
+            <td>Vilathikulam</td>
+            <td>0.00</td>
+            <td>3.49</td>
+            <td>3.49</td>
+          </tr>
+          <tr>
+            <td>Thiru-Vi-Ka-Nagar (SC)</td>
+            <td>0.00</td>
+            <td>5.15</td>
+            <td>5.15</td>
+          </tr>
+          <tr>
+            <td>Manachanallur</td>
+            <td>0.00</td>
+            <td>6.15</td>
+            <td>6.15</td>
+          </tr>
+          <tr>
+            <td>Perambur</td>
+            <td>0.00</td>
+            <td>6.23</td>
+            <td>6.23</td>
+          </tr>
+          <tr>
+            <td>Cumbum</td>
+            <td>0.00</td>
+            <td>6.33</td>
+            <td>6.33</td>
+          </tr>
+          <tr>
+            <td>Usilampatti</td>
+            <td>7.27</td>
+            <td>0.00</td>
+            <td>7.27</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        This seat-by-seat framing is far more useful than asking for one generic statewide swing threshold. A constituency that requires only a 1.65 point shift from DMK to TVK belongs in a very different strategic bucket from one that requires a 14-point split shift from both legacy parties.
+      </p>
+
+      <p>
+        The same file also makes it clear where the model becomes difficult. These are not impossible seats, but they sit near the top end of the minimum-shift requirement even within the 118-seat majority target block.
+      </p>
+
+      <p>
+        The next figure separates that seat-threshold logic from the constituency ranking charts and asks a narrower question: if combined swing from ADMK and DMK moves toward TVK by 5, 10, 15, or 20 percentage points, how many measured seats does that actually convert?
+      </p>
+
+      <div class="embed-frame embed-short">
+        <iframe
+          src="chart_tvk_seat_swing_summary.html"
+          title="TVK seat gains under combined swing scenarios"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div class="figure-caption">
+        Figure 2. Number of measured seats TVK would lead under increasing combined swing from ADMK and DMK toward TVK. The dashed line marks the 118-seat majority threshold.
+      </div>
+
+      <p>
+        That summary is intentionally stricter than the constituency ranking. It uses only the measured seats, so the numbers are harder to overstate. Under this framing, a 20-point combined shift gets TVK to 117 measured seats, which is effectively the edge of a majority but still short of a clean cushion.
+      </p>
+
+      <table>
+        <caption>Table 4. Hardest constituencies inside the 118-seat target block.</caption>
+        <thead>
+          <tr>
+            <th>Constituency</th>
+            <th>ADMK</th>
+            <th>DMK</th>
+            <th>TVK</th>
+            <th>Minimum combined shift</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kinathukadavu</td>
+            <td>39.35%</td>
+            <td>38.85%</td>
+            <td>9.99%</td>
+            <td>19.41</td>
+          </tr>
+          <tr>
+            <td>Panruti</td>
+            <td>40.74%</td>
+            <td>41.05%</td>
+            <td>11.74%</td>
+            <td>19.44</td>
+          </tr>
+          <tr>
+            <td>Ariyalur</td>
+            <td>40.30%</td>
+            <td>40.50%</td>
+            <td>10.99%</td>
+            <td>19.61</td>
+          </tr>
+          <tr>
+            <td>Gangavalli (SC)</td>
+            <td>42.06%</td>
+            <td>39.71%</td>
+            <td>11.11%</td>
+            <td>19.86</td>
+          </tr>
+          <tr>
+            <td>Veerapandi</td>
+            <td>44.13%</td>
+            <td>36.96%</td>
+            <td>10.76%</td>
+            <td>19.86</td>
+          </tr>
+          <tr>
+            <td>Arani</td>
+            <td>41.89%</td>
+            <td>39.68%</td>
+            <td>10.85%</td>
+            <td>19.96</td>
+          </tr>
+          <tr>
+            <td>Palani</td>
+            <td>34.44%</td>
+            <td>46.86%</td>
+            <td>10.67%</td>
+            <td>19.99</td>
+          </tr>
+          <tr>
+            <td>Chengam (SC)</td>
+            <td>38.43%</td>
+            <td>43.48%</td>
+            <td>10.30%</td>
+            <td>20.44</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>What majority would require</h2>
+      <p>
+        To win a majority in the Assembly, TVK needs to lead in at least 118 constituencies. Using the measured-seat target list, I extracted the easiest 118 constituencies by minimum required combined shift. The hardest seat within that top-118 block requires about <code>20.44</code> combined percentage points of transfer. That threshold seat is Chengam (SC).
+      </p>
+
+      <div class="callout">
+        <strong>Practical interpretation:</strong>
+        <p>
+          Under this model, a TVK majority is not impossible in arithmetic terms, but it is highly demanding. It requires not just broad visibility, but seat-level transfer large enough to break both ADMK and DMK in a very large number of constituencies.
+        </p>
+      </div>
+
+      <h2>So what should analysts do next?</h2>
+      <p>
+        The next analytical step is not to debate statewide vote share in the abstract. It is to sort constituencies by modeled TVK strength, focus on the measured seats first, and classify them into practical tiers:
+      </p>
+      <ul>
+        <li><strong>Immediate opportunities:</strong> seats where TVK already leads or needs a very small shift.</li>
+        <li><strong>Competitive opportunities:</strong> seats where a 5-10 point transfer could plausibly change the winner.</li>
+        <li><strong>Long-shot seats:</strong> seats where the required transfer is too large to assume without stronger evidence.</li>
+      </ul>
+
+      <p>
+        That is the strategic value of this exercise. It moves the discussion away from television-style statewide speculation and toward a ranked, constituency-specific target map.
+      </p>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>This is a scenario model, not a forecast.</li>
+        <li>The model assumes that measurable historical swing can be redirected to TVK, which may not happen in practice.</li>
+        <li>The assumed extra turnout is allocated entirely to TVK, which is an aggressive assumption.</li>
+        <li>Some constituencies are labeled fallback because the underlying top-two party data does not expose both ADMK and DMK clearly enough.</li>
+        <li>The model does not include alliance effects, candidate quality, caste arithmetic, local issues, or campaign organization.</li>
+        <li>The embedded ranking charts show modeled TVK opportunity, not independently verified constituency forecasts.</li>
+      </ul>
+
+      <h2>Bottom line</h2>
+      <p>
+        The useful insight is not that TVK is certain to break through, and not that Tamil Nadu has suddenly become a stable three-cornered contest. The useful insight is that there is a measurable map of opportunity, and some of those opportunities are already visible when you compare 2016 and 2021 constituency patterns carefully.
+      </p>
+      <p>
+        If TVK wants to be treated as a serious electoral force, the most credible way to assess it is constituency by constituency. This analysis is an attempt to build exactly that starting point.
+      </p>
+
+      <div class="footer-note">
+        Files referenced in this project include ranked TVK scenario constituencies, minimum shift thresholds, 2016 vs 2021 comparison datasets, and seat-level scenario outputs generated in this workspace. If you host this post on GitHub Pages, link the CSV files alongside it so readers can inspect the assumptions directly.
+      </div>
+    </article>
+  </div>
+</body>
+</html>

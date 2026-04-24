@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVK Seats Under Combined Swing Scenarios</title>
+  <style>
+    :root {
+      --bg: #f5f2ea;
+      --panel: #fffdf9;
+      --ink: #1f2933;
+      --muted: #62707c;
+      --line: #e8dcc8;
+      --accent: #0f766e;
+      --warn: #9a2f2f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f4efe6 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(56, 44, 24, 0.08);
+      padding: 24px 22px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .notes {
+      margin: 10px 0 18px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      background: #f2fbf9;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .chart-shell {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 10px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .axis, .tick-label {
+      fill: #5a6672;
+      font-size: 12px;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+    }
+
+    .axis-line, .grid-line {
+      stroke: #d8cbb7;
+      stroke-width: 1;
+    }
+
+    .grid-line {
+      stroke-dasharray: 3 4;
+    }
+
+    .bar:hover {
+      opacity: 0.85;
+    }
+
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(20, 32, 43, 0.96);
+      color: white;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      max-width: 280px;
+      transform: translate(10px, 10px);
+      opacity: 0;
+      transition: opacity 120ms ease;
+      z-index: 1000;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TVK Seats Under Combined ADMK+DMK Swing Scenarios</h1>
+      <p>
+        This figure summarizes how many seats TVK would lead if additional combined percentage-point swing from ADMK and DMK moved toward TVK after the current baseline scenario.
+      </p>
+      <div class="notes">
+        Only <code>measured</code> constituencies are included here. That keeps the threshold comparison tied to seats where ADMK-DMK swing could be estimated cleanly from the 2016 and 2021 data.
+      </div>
+      <div class="chart-shell">
+        <svg id="chartSeats" width="1120" height="420" viewBox="0 0 1120 420" aria-label="Bar chart of TVK seats won under combined swing scenarios"></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const seatSwingCounts = [
+      { label: 'No swing', threshold: 0.01, seats: 1 },
+      { label: '5% combined', threshold: 5, seats: 3 },
+      { label: '10% combined', threshold: 10, seats: 17 },
+      { label: '15% combined', threshold: 15, seats: 47 },
+      { label: '20% combined', threshold: 20, seats: 117 }
+    ];
+
+    const svg = document.getElementById('chartSeats');
+    const tooltip = document.getElementById('tooltip');
+    const ns = 'http://www.w3.org/2000/svg';
+    const width = 1120;
+    const height = 420;
+    const margin = { top: 20, right: 30, bottom: 90, left: 70 };
+    const plotHeight = height - margin.top - margin.bottom;
+    const maxY = 130;
+    const barWidth = 140;
+    const gap = 56;
+    const totalBarsWidth = seatSwingCounts.length * barWidth + (seatSwingCounts.length - 1) * gap;
+    const startX = margin.left + (width - margin.left - margin.right - totalBarsWidth) / 2;
+
+    function addEl(name, attrs = {}, parent = svg) {
+      const el = document.createElementNS(ns, name);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      parent.appendChild(el);
+      return el;
+    }
+
+    function yScale(v) {
+      return margin.top + plotHeight - (v / maxY) * plotHeight;
+    }
+
+    for (let t = 0; t <= maxY; t += 20) {
+      const y = yScale(t);
+      addEl('line', { x1: margin.left, y1: y, x2: width - margin.right, y2: y, class: 'grid-line' });
+      const label = addEl('text', { x: margin.left - 12, y: y + 4, 'text-anchor': 'end', class: 'axis' });
+      label.textContent = t;
+    }
+
+    addEl('line', {
+      x1: margin.left,
+      y1: margin.top + plotHeight,
+      x2: width - margin.right,
+      y2: margin.top + plotHeight,
+      class: 'axis-line'
+    });
+
+    addEl('line', {
+      x1: margin.left,
+      y1: margin.top,
+      x2: margin.left,
+      y2: margin.top + plotHeight,
+      class: 'axis-line'
+    });
+
+    const majorityY = yScale(118);
+    addEl('line', {
+      x1: margin.left,
+      y1: majorityY,
+      x2: width - margin.right,
+      y2: majorityY,
+      stroke: 'var(--warn)',
+      'stroke-width': 2,
+      'stroke-dasharray': '6 5'
+    });
+    const majorityLabel = addEl('text', {
+      x: width - margin.right - 8,
+      y: majorityY - 6,
+      'text-anchor': 'end',
+      class: 'axis'
+    });
+    majorityLabel.textContent = 'Majority mark: 118';
+
+    seatSwingCounts.forEach((d, i) => {
+      const x = startX + i * (barWidth + gap);
+      const y = yScale(d.seats);
+      const rect = addEl('rect', {
+        x,
+        y,
+        width: barWidth,
+        height: margin.top + plotHeight - y,
+        fill: 'var(--accent)',
+        class: 'bar',
+        rx: 4
+      });
+
+      rect.addEventListener('mousemove', (event) => {
+        tooltip.style.opacity = 1;
+        tooltip.style.left = `${event.clientX}px`;
+        tooltip.style.top = `${event.clientY}px`;
+        tooltip.innerHTML = `
+          <strong>${d.label}</strong><br>
+          Combined swing threshold: ${d.threshold === 0.01 ? 'none beyond current model' : d.threshold.toFixed(0) + '%'}<br>
+          TVK seats won: ${d.seats}<br>
+          Coverage: measured constituencies only
+        `;
+      });
+
+      rect.addEventListener('mouseleave', () => {
+        tooltip.style.opacity = 0;
+      });
+
+      const valueLabel = addEl('text', {
+        x: x + barWidth / 2,
+        y: y - 8,
+        'text-anchor': 'middle',
+        class: 'axis'
+      });
+      valueLabel.textContent = d.seats;
+
+      const tick = addEl('text', {
+        x: x + barWidth / 2,
+        y: margin.top + plotHeight + 28,
+        'text-anchor': 'middle',
+        class: 'tick-label'
+      });
+      tick.textContent = d.label;
+    });
+
+    const yTitle = addEl('text', {
+      x: 18,
+      y: margin.top + plotHeight / 2,
+      transform: `rotate(-90 18 ${margin.top + plotHeight / 2})`,
+      'text-anchor': 'middle',
+      class: 'axis'
+    });
+    yTitle.textContent = 'TVK seats won';
+  </script>
+</body>
+</html>
